@@ -1,0 +1,8 @@
+<h4>{{employee().fullname}}</h4>
+<h5>{{employee().email}} - {{employee().phone}} - {{employee().sexe}}</h5>
+<p>Adresse : {{employee().adress.numero}}, {{employee().adress.rue}}</p>
+<p>{{employee().adress.cp}} {{employee().adress.ville}}</p>
+<p>{{employee().adress.pays}}</p>
+@for (hob of employee().hobbies; track $index) {
+    <p>Passe temps N° {{$index + 1}} : {{hob}}</p>
+}

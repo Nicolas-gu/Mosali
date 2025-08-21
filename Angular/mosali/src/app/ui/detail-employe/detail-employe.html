@@ -1,0 +1,12 @@
+<app-navigation-toolbar [toolbarTitle]="employee ? employee.fullname : ''"></app-navigation-toolbar>
+
+<div class="employee-contaainer">
+    <app-employee-info [employee]="employee"></app-employee-info>
+    
+    <hr>
+    
+    <div class="actions">
+        <button (click)="onEditEmploye(id(), employee)">Modifier</button>
+        <button class="delete-btn" (click)="onDeletteEmploye(id())">Supprimer</button>
+    </div>
+</div>

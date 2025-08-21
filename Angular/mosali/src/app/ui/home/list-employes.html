@@ -1,0 +1,19 @@
+<main>
+    <header>
+        <h3>Mes employés</h3>
+        <button routerLink="/add-employe">Nouvel employé</button>
+    </header>
+
+    <div class="employe-container">
+        @for(employe of employes; track $index) {
+            <a class="employee-card" [routerLink]="'/employes/' + $index">
+                <app-employee-info [employee]="employe"></app-employee-info>
+            </a>
+            <br>        
+        }
+        @empty {
+            <p>Pas d'employés à afficher</p>
+            <p>Commencez par ajouter un employé</p>
+        }
+    </div>
+</main>

@@ -1,0 +1,26 @@
+
+
+<form action="" class="form-container"
+      #contactForm="ngForm" 
+      (ngSubmit)="onSubmit(contactForm)">
+    <input required="" placeholder="Nom complet"
+           type="text" 
+           name="fullname" 
+           [(ngModel)]="formDate.fullname">
+    <input required="" placeholder="Email" 
+           type="email" 
+           name="email" 
+           [(ngModel)]="formDate.email">
+    <textarea required="" placeholder="Votre message" 
+           name="message" 
+           cols="30" 
+           rows="5" 
+           [(ngModel)]="formDate.message"></textarea>
+    <div id="btn">
+        <button type="submit" 
+                [disabled]="contactForm.invalid" 
+                [class.invalid-form-btn]="contactForm.invalid">
+                Soumettre
+        </button>
+    </div>
+</form>

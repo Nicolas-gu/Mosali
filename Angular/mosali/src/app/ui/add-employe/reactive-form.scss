@@ -1,0 +1,37 @@
+
+.form-container {
+    max-width: 720px;
+    margin: auto;
+
+    input, select{
+        width: 100%;
+        font-size: 1rem;
+        margin: 0.5rem 0;
+        padding: 0.5rem;   
+    }
+
+    .hobby-container{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        input{
+            width: 80%;
+        }
+
+        .remove-hobby-btn{
+            background-color: red;
+            height: 35px;
+        }
+
+    }
+    #soumettre{
+        text-align: end;
+    }
+
+    .form-error{
+        color: red;
+        font-size: 13px;
+    }
+
+}

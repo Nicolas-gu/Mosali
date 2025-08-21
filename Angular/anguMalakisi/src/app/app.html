@@ -1,0 +1,41 @@
+<h1 [class.red-color]="isLoggin === true">Cours d'Angular : {{title()}}</h1>
+@if(isLoggin){
+  <h2>Utilisateur connecté</h2>
+  <p>Bonjour</p>
+}
+@else {
+  <h2>Utilisateur déconnecté</h2>
+  <p>Veuillez vous connecter ou creer un compte</p>
+}
+<button (click)="loggin()">{{isLoggin ? 'Déconnexion' : 'Connexion'}}</button>
+<button (click)="afficherNom()">Afficher les noms</button>
+<button (click)="afficherPipe()">Afficher test Pipe</button>
+
+@if(afficheNom){
+  @for(user of users; track user.id){
+    <p>{{user.id + 1}} - {{user.name}}</p>
+  }
+}
+@else {
+  <p>Noms masqués</p>
+}
+@if(affichePipe){
+  <h3>{{testPipeText | uppercase}}</h3>
+  <h3>{{testPipeDate | date: 'medium' | uppercase}}</h3>
+  <h3>{{testPipeNumber | number: '1.2-2'}}</h3>
+  <h3>{{testPipeArgent | currency}}</h3>
+}
+@else {
+  <p>Pipes masqués</p>
+}
+<div>
+  <app-user [messageRecupDuParent]="messageDuParent"></app-user>
+  @for(nom of noms; track $index){
+    <li>{{nom}}</li>
+  }
+</div>
+
+<button (click)="incrementer()">Incrementer</button>
+<button (click)="ajout10()">Ajout de 10</button>
+<h2>Compteur: {{compteur()}}</h2>
+<h2>Double du compteur: {{doubleCompteur()}}</h2>
